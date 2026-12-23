@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#faf8fd"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Мой рацион"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon.svg" type="image/svg+xml"><title>Мой рацион</title><link rel="stylesheet" href="style.css"></head>
 <body><main class="shell">
-<header><div><p class="eyebrow">МОЙ РАЦИОН</p><h1 id="day-title">Сегодня</h1></div><button class="icon-button" id="goals" aria-label="Дневные ориентиры">⚙</button></header>
+<header><div><p class="eyebrow">МОЙ РАЦИОН</p><h1 id="day-title">Сегодня</h1></div><button class="icon-button" id="goals" aria-label="Дневные ориентиры">⚙</button></header><div id="setup-note" class="notice" hidden></div>
 <section class="calendar" aria-label="Выбор дня"><div class="week-nav"><button id="prev" aria-label="Предыдущая неделя">‹</button><span id="month"></span><button id="next" aria-label="Следующая неделя">›</button></div><div class="days" id="days"></div><button class="today" id="today">Вернуться к сегодня</button></section>
 <section class="calories card"><div><p class="eyebrow" id="cal-label">ОСТАЛОСЬ</p><div class="cal-value"><span id="cal-left">0</span><span>ккал</span></div><p id="cal-detail" class="muted"></p></div><div id="cal-ring"></div></section>
 <section class="macros" id="macros" aria-label="Белки, жиры и углеводы"></section>

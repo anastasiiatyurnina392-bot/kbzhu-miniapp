@@ -59,7 +59,7 @@ function parseLabel(text){
  const pair=text.match(/(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)[^\d]{0,90}?(ккал|kcal|кдж|kj)\s*\/\s*(ккал|kcal|кдж|kj)/i);
  if(pair&&/^(?:ккал|kcal)$/i.test(pair[3])!==/^(?:ккал|kcal)$/i.test(pair[4]))out.kcal=Number((/^(?:ккал|kcal)$/i.test(pair[3])?pair[1]:pair[2]).replace(',','.'));
  if(out.kcal===null){const m=text.match(/(\d+(?:[.,]\d+)?)[ \t]+(?:ккал|kcal)/i);if(m)out.kcal=Number(m[1].replace(',','.'));}
- if(out.kcal===null){const m=text.match(/(?:калорийность)[ \t,:;—–\-]*(?:ккал[ \t,:;—–\-]*)?(?:\n[ \t]*)?(\d+(?:[.,]\d+)?)(?![\d.,]|\s*(?:г|g|мл|ml))/i);if(m)out.kcal=Number(m[1].replace(',','.'));}
+ if(out.kcal===null){const m=text.match(/(?:калорийность|ккал|kcal)[ \t,:;—–\-]*(?:ккал[ \t,:;—–\-]*)?(?:\n[ \t]*)?(\d+(?:[.,]\d+)?)(?![\d.,]|\s*(?:г|g|мл|ml))/i);if(m)out.kcal=Number(m[1].replace(',','.'));}
  if(out.kcal>1000)out.kcal=null;
  // Obvious OCR inconsistencies stay blank for human review, never repaired by guessing.
  const macros=['protein','fat','carbs'];
