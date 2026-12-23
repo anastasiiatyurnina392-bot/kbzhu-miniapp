@@ -59,3 +59,14 @@ button{color:inherit;-webkit-appearance:none;appearance:none}
 
 .quick-section{margin:10px 0 12px}.quick-section .section-heading{display:none}.quick{padding-bottom:4px}.quick button{border-radius:14px;min-height:44px}.quick button:focus-visible{outline:3px solid #8b819d;outline-offset:2px}
 @media(max-width:600px){.quick-section{margin:6px 0 10px}.quick button{min-height:44px}.quick-section+.calories{margin-top:0}}
+
+/* Прежний свободный размер сводки; история остаётся ниже первого экрана. */
+.calendar{margin-bottom:24px}.quick-section{margin:0 0 18px}
+@media(max-width:600px){
+ .shell{padding-top:18px}header{margin-bottom:16px}header .eyebrow{display:block}h1{font-size:32px;margin-top:7px}.eyebrow{font-size:10px}
+ .calendar{margin-bottom:24px}.quick-section{margin:0 0 18px}
+ .calories{padding:26px;grid-template-columns:1fr 105px;gap:12px;border-radius:26px}.cal-value{margin-top:11px}.cal-value span:first-child{font-size:44px}#cal-detail{margin-top:12px;font-size:11px}
+ .macros{margin-top:13px;gap:10px}.macro{padding:15px 10px;border-radius:23px}.macro .ring{width:56px;margin:0 auto 10px}.macro .center{font-size:15px}.macro h3{font-size:12px;margin-bottom:7px}.macro .remaining{margin-top:6px}
+ .history-section{margin-top:25px}
+}
+@media(max-width:360px){.calories{padding:20px;grid-template-columns:1fr 88px}.cal-value span:first-child{font-size:37px}.macro{padding-inline:5px}}
