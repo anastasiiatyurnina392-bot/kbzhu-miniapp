@@ -1,4 +1,4 @@
-const CACHE='kbzhu-public-v2';
+const CACHE='kbzhu-public-v3';
 const FILES=['./','index.html','style.css','core.js','catalog.js','reference.js','app.js','voice.js','data.js','install.js','manifest.webmanifest','icon.svg','apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('kbzhu-public-')&&k!==CACHE).map(k=>caches.delete(k))))));
