@@ -29,3 +29,33 @@ footer{background:linear-gradient(transparent,#faf8fdef 35%)}
 textarea{font:inherit;width:100%;border:1px solid #dedee5;background:#f8f8fa;border-radius:12px;padding:12px;margin-top:8px;resize:vertical;font-size:14px;line-height:1.5}
 
 .inside-telegram main{padding-top:max(12px,var(--tg-content-safe-area-inset-top,0px))}.inside-telegram footer{padding-bottom:max(18px,env(safe-area-inset-bottom),var(--tg-content-safe-area-inset-bottom,0px))}
+
+/* iPhone: явные кнопки, спокойные цвета и компактная сводка. */
+[hidden]{display:none!important}
+button{color:inherit;-webkit-appearance:none;appearance:none}
+.primary{-webkit-text-fill-color:#fff}
+.week-nav button{color:#393441;background:#ffffffb3;border-radius:12px;width:36px;min-height:36px}
+.quick button{color:#34303c;-webkit-text-fill-color:#34303c;font-weight:600;border:1.5px solid #d7d2df;background:#fff;box-shadow:0 2px 5px #302b3b0b;min-height:44px}
+.quick button:active,.secondary:active{background:#eeebf2}
+.setup-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #ded9e6;background:#ffffffb3;border-radius:16px;padding:10px 12px;margin:0 0 12px;font-size:12px}
+.setup-banner b,.setup-banner small{display:block}.setup-banner small{font-size:11px;color:var(--muted);margin-top:3px}
+.setup-banner .secondary{flex:0 0 auto;min-height:44px;border:1px solid #ded9e6;background:#f1eef5;color:#37323f;font-weight:600}
+@media(max-width:600px){
+ .shell{padding:14px 18px 96px}
+ header{margin-bottom:12px}h1{font-size:28px;margin-top:3px}.eyebrow{font-size:9px}.icon-button{width:38px;height:38px;font-size:22px}
+ .calendar{margin-bottom:10px}.week-nav{margin-bottom:4px;font-size:12px}.week-nav button{height:36px}.day{padding:6px 0;gap:4px;border-radius:14px;min-height:44px}.day b{font-size:16px}
+ .today{margin:5px auto 0;min-height:28px}
+ .calories{padding:16px 18px;grid-template-columns:1fr 70px;border-radius:23px;gap:8px}.cal-value{margin-top:6px}.cal-value span:first-child{font-size:40px}#cal-detail{margin-top:7px;font-size:10px}
+ .macros{margin-top:9px;gap:8px}.macro{padding:10px 5px;border-radius:20px}.macro .ring{width:36px;margin-bottom:5px}.macro .center{font-size:13px}.macro h3{font-size:11px;margin-bottom:4px}.macro .amount{font-size:15px}.macro .remaining{margin-top:4px}
+ .section-heading{margin-bottom:8px}h2{font-size:17px}.quick-section{margin-top:14px}.quick{gap:8px;padding-bottom:5px;scrollbar-width:none}.quick::-webkit-scrollbar{display:none}.quick-pair{min-width:140px}.quick button{min-width:140px;border-radius:14px;padding:10px 13px;font-size:12px;line-height:1.35}
+ .history-section{margin-top:13px}.empty{padding:12px;border-radius:18px}.empty p{font-size:12px;margin:0;line-height:1.5}.meal-group{margin:10px 0}.meal-group h3{margin:0 0 7px}.entry{padding:11px;gap:10px;margin-bottom:7px}.food-icon{width:38px;height:38px;border-radius:12px}.entry-main b{font-size:12px}
+ footer{padding:10px 18px max(12px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#faf8fd 35%)}footer .primary{min-height:48px;padding:13px 16px;border-radius:17px}.local-note{margin-top:16px;font-size:9px}
+}
+@media(max-width:600px) and (max-height:740px){
+ .shell{padding-top:10px}header .eyebrow{display:none}header{margin-bottom:8px}h1{font-size:27px;margin:0}
+ .calories{padding:13px 16px;grid-template-columns:1fr 62px}.cal-value span:first-child{font-size:36px}
+ .macro .ring{width:32px}.macro{padding-block:8px}.quick-section{margin-top:11px}.history-section{margin-top:10px}
+}
+
+.quick-section{margin:10px 0 12px}.quick-section .section-heading{display:none}.quick{padding-bottom:4px}.quick button{border-radius:14px;min-height:44px}.quick button:focus-visible{outline:3px solid #8b819d;outline-offset:2px}
+@media(max-width:600px){.quick-section{margin:6px 0 10px}.quick button{min-height:44px}.quick-section+.calories{margin-top:0}}

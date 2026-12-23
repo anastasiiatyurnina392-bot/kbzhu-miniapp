@@ -32,25 +32,27 @@ function ring(value,target,color,symbol,partial=false){const f=Number.isFinite(v
 function summaryLine(s){return `${s.approximate?'≈ ':''}${num(s.values.kcal)} ккал · Б ${num(s.values.protein)} · Ж ${num(s.values.fat)} · У ${num(s.values.carbs)} г`;}
 function render(){
  const setupNote=$('setup-note');if(setupNote)setupNote.hidden=!!state.publicSetupComplete;
- if(setupNote&&!state.publicSetupComplete){$('setup-note').innerHTML='<b>Настройте свой рацион</b><p>Сейчас показаны справочные примеры и демонстрационные ориентиры.</p><button class="text-button" id="welcome-import">Загрузить мою базу</button>';$('welcome-import').onclick=()=>importData();}
+ if(setupNote&&!state.publicSetupComplete){$('setup-note').innerHTML='<span><b>Загрузите свою базу</b><small>Сейчас показаны примеры</small></span><button class="secondary" id="welcome-import">Загрузить</button>';$('welcome-import').onclick=()=>importData();}
 
+ document.querySelector('.local-note').textContent=state.publicSetupComplete?'Данные хранятся на этом устройстве · сохраните резервную копию в настройках':'Примеры продуктов и ориентиров · загрузите свою базу в настройках';
  const d=day(),s=K.summarize(d.entries.flatMap(e=>e.items)),t=s.values;
  $('day-title').textContent=selected===today()?'Сегодня':dateObj(selected).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
  $('month').textContent=week.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});
  const monday=new Date(week);monday.setDate(monday.getDate()-((monday.getDay()+6)%7));
  $('days').innerHTML=Array.from({length:7},(_,i)=>{const x=new Date(monday);x.setDate(x.getDate()+i);const date=localDate(x);return `<button class="day ${date===selected?'selected':''} ${date===today()?'current':''}" data-date="${date}" aria-pressed="${date===selected}"><span>${x.toLocaleDateString('ru-RU',{weekday:'short'})}</span><b>${x.getDate()}</b></button>`;}).join('');
+ $('today').hidden=selected===today()&&!!$('days').querySelector('.current');
  $('days').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=b.dataset.date;render();});
  const left=t.kcal===null?null:d.goals.kcal-t.kcal;
  $('cal-label').textContent=s.partial.kcal?'УЧТЕНО ЧАСТИЧНО':left<0?'СВЕРХ ОРИЕНТИРА':'ОСТАЛОСЬ';
  $('cal-left').textContent=(s.approximate?'≈ ':'')+num(s.partial.kcal?t.kcal:left===null?null:Math.round(Math.abs(left)));
  $('cal-detail').textContent=s.partial.kcal?'Остаток будет известен после уточнения':`Съедено ${num(t.kcal)} из ${num(d.goals.kcal)} ккал`;
- $('cal-ring').innerHTML=ring(t.kcal,d.goals.kcal,'#34353b','♨',s.partial.kcal);
+ $('cal-ring').innerHTML=ring(t.kcal,d.goals.kcal,'#34353b','♨︎',s.partial.kcal);
  const colors={protein:'#d98d9b',fat:'#b3a2d9',carbs:'#d5b36b'},symbols={protein:'P',fat:'F',carbs:'C'};
  $('macros').innerHTML=['protein','fat','carbs'].map(k=>`<article class="macro card">${ring(t[k],d.goals[k],colors[k],symbols[k],s.partial[k])}<h3>${labels[k]}</h3><div class="amount">${s.approximate?'≈ ':''}${num(t[k])}<span> / ${num(d.goals[k])} г</span></div><div class="remaining">${s.partial[k]?'Учтено частично':(t[k]>d.goals[k]?'Сверх '+num(t[k]-d.goals[k]):'Осталось '+num(d.goals[k]-t[k]))+' г'}</div></article>`).join('');
  $('quick').innerHTML=state.templates.map(t=>`<div class="quick-pair"><button data-template="${esc(t.id)}">${esc(t.name)}</button></div>`).join('');
  $('quick').querySelectorAll('button').forEach(b=>b.onclick=()=>fromTemplate(b.dataset.template));
  $('entry-count').textContent=d.entries.length?`${d.entries.length} записей`:'';
- $('history').innerHTML=d.entries.length?groups.map(g=>{const es=d.entries.filter(e=>e.group===g);return es.length?`<div class="meal-group"><h3>${g}</h3>${es.map(e=>{const n=K.summarize(e.items);return `<button class="entry" data-entry="${e.id}" aria-label="Изменить ${esc(e.name)}"><span class="food-icon">${g==='Завтрак'?'◒':g==='Обед'?'◓':g==='Ужин'?'◑':'◔'}</span><span class="entry-main"><b>${esc(e.name)}</b><small>Б ${num(n.values.protein)} · Ж ${num(n.values.fat)} · У ${num(n.values.carbs)} г${n.missing.length?' · неполный итог':''}${n.approximate?' · ≈':''}</small></span><span class="entry-end"><small>${esc(e.time)}</small>${n.approximate?'≈ ':''}${num(n.values.kcal)}<small>ккал</small></span></button>`;}).join('')}</div>`:'';}).join(''):'<div class="empty"><h2>Новый день — чистый лист</h2><p>Здесь появится всё, что вы добавите.<br>Начните с привычного приёма пищи.</p></div>';
+ $('history').innerHTML=d.entries.length?groups.map(g=>{const es=d.entries.filter(e=>e.group===g);return es.length?`<div class="meal-group"><h3>${g}</h3>${es.map(e=>{const n=K.summarize(e.items);return `<button class="entry" data-entry="${e.id}" aria-label="Изменить ${esc(e.name)}"><span class="food-icon">${g==='Завтрак'?'◒':g==='Обед'?'◓':g==='Ужин'?'◑':'◔'}</span><span class="entry-main"><b>${esc(e.name)}</b><small>Б ${num(n.values.protein)} · Ж ${num(n.values.fat)} · У ${num(n.values.carbs)} г${n.missing.length?' · неполный итог':''}${n.approximate?' · ≈':''}</small></span><span class="entry-end"><small>${esc(e.time)}</small>${n.approximate?'≈ ':''}${num(n.values.kcal)}<small>ккал</small></span></button>`;}).join('')}</div>`:'';}).join(''):'<div class="empty"><p>Пока нет записей — добавьте первую еду</p></div>';
  $('history').querySelectorAll('button').forEach(b=>b.onclick=()=>{draft=K.clone(day().entries.find(e=>e.id===b.dataset.entry));draft.edit=true;draft.date=selected;draft.items=draft.items.map(normalizeLegacy);editMeal();});
 }
 function open(title,html){$('sheet-title').textContent=title;$('sheet-body').innerHTML=html;if(!$('sheet').open)$('sheet').showModal();}
