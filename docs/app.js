@@ -31,8 +31,8 @@ function day(){if(!state.days[selected]){const next=K.clone(state);next.days[sel
 function ring(value,target,color,symbol,partial=false){const f=Number.isFinite(value)?Math.max(0,Math.min(value/target,1)):0;return `<div class="ring" style="--color:${color}" role="img" aria-label="${partial?'Частичный итог: ':''}${num(value)} из ${num(target)}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="41"/><circle class="fill" cx="50" cy="50" r="41" stroke-dasharray="${f*257.61} 257.61"/></svg><span class="center" aria-hidden="true">${symbol}</span></div>`;}
 function summaryLine(s){return `${s.approximate?'≈ ':''}${num(s.values.kcal)} ккал · Б ${num(s.values.protein)} · Ж ${num(s.values.fat)} · У ${num(s.values.carbs)} г`;}
 function render(){
- $('setup-note').hidden=!!state.publicSetupComplete;
- if(!state.publicSetupComplete){$('setup-note').innerHTML='<b>Настройте свой рацион</b><p>Сейчас показаны справочные примеры и демонстрационные ориентиры.</p><button class="text-button" id="welcome-import">Загрузить мою базу</button>';$('welcome-import').onclick=importData;}
+ const setupNote=$('setup-note');if(setupNote)setupNote.hidden=!!state.publicSetupComplete;
+ if(setupNote&&!state.publicSetupComplete){$('setup-note').innerHTML='<b>Настройте свой рацион</b><p>Сейчас показаны справочные примеры и демонстрационные ориентиры.</p><button class="text-button" id="welcome-import">Загрузить мою базу</button>';$('welcome-import').onclick=()=>importData();}
 
  const d=day(),s=K.summarize(d.entries.flatMap(e=>e.items)),t=s.values;
  $('day-title').textContent=selected===today()?'Сегодня':dateObj(selected).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
